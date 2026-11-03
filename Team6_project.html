@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Dylan Cohen, Parash Khanal, Livia Leneweaver, Max Tyree">
-<meta name="dcterms.date" content="2026-10-28">
+<meta name="dcterms.date" content="2026-11-03">
 
-<title>[Your title: your main question or, later, your main finding]</title>
+<title>What is the relationship between countries education spending and the return on GDP?</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -2225,7 +2225,7 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">[Your title: your main question or, later, your main finding]</h1>
+<h1 class="title">What is the relationship between countries education spending and the return on GDP?</h1>
 <p class="subtitle lead">Math 268 Final Project · Team 6</p>
 </div>
 
@@ -2243,7 +2243,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Date Submitted</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 28, 2026</p>
+      <p class="date">November 3, 2026</p>
     </div>
   </div>
   
@@ -2286,7 +2286,11 @@ Keep this file and project_templet.scss together in math268/project, with your d
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the raw data. Keep the raw file unchanged; do all cleaning in code.</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># raw &lt;- read_csv(here(&quot;project&quot;, &quot;data&quot;, &quot;your_file.csv&quot;))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># raw &lt;- read_csv(here(&quot;project&quot;, &quot;data&quot;, &quot;your_file.csv&quot;))</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>education_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;education_spending.csv&quot;</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>gdp_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;real_gdp.csv&quot;</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="introduction" class="level2" data-number="1">
@@ -2294,13 +2298,21 @@ Keep this file and project_templet.scss together in math268/project, with your d
 <!-- Proposal: why the topic matters, with one concrete number (cite it), and what is new:
      one or two existing analyses (with links) and what your project does differently.
      Final report: start with your main finding in plain language, before any chart. -->
-<p>[Why this matters, with a concrete number.]</p>
-<p>[What is new: existing analyses and how your project differs.]</p>
+<section id="why-it-matters" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="why-it-matters"><span class="header-section-number">1.1</span> Why it matters</h3>
+<p>Countries spend money on education, and we want to look at the relationship between education spending and the return on GDP. From 2015 to 2021, the United States’ spending on education as a share of GDP increased by only 0.5 percentage points, from 4.9% to 5.4%, while Sweden’s increased from 7.5% to 7.6%. The United States’ GDP in 2015 was 18.3 trillion dollars, and in 2021 it was 20.95 trillion dollars. Sweden’s GDP in 2015 was 501.6 billion dollars, and in 2021 it was 562.42 billion dollars.</p>
+<p>Sources: <a href="https://ourworldindata.org/financing-education">Our World in Data, Education Spending</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD">World Bank, GDP (constant 2015 US$)</a>.</p>
+</section>
+<section id="what-is-new" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="what-is-new"><span class="header-section-number">1.2</span> What is new</h3>
+<p>Comparing and analyzing these data allows us to explore the relationship between education spending and economic growth. Previous analyses have graphed education spending as a share of GDP across time points and countries. This is helpful in understanding how much each country spends on education relative to its economy. Our approach differs in that we want to see how this spending relates to a country’s GDP returns.</p>
+</section>
 </section>
 <section id="main-question" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="main-question"><span class="header-section-number">2</span> Main Question</h2>
 <!-- One question about the real world: clear, concise, focused, not yes/no, arguable. -->
-<p><strong>Main question:</strong> [Your main question]</p>
+<p><strong>Main question:</strong> What is the relationship between countries’ education spending and the return on GDP?</p>
+<p>For this project, we define “return on GDP” as subsequent real GDP growth. We will examine how government education spending as a percentage of GDP is associated with growth over the following one, three, and five years. We will interpret these comparisons as associations, not proof that education spending caused the growth.</p>
 </section>
 <section id="follow-up-questions" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="follow-up-questions"><span class="header-section-number">3</span> Follow-up Questions</h2>
@@ -2348,9 +2360,9 @@ Keep this file and project_templet.scss together in math268/project, with your d
 <section id="the-data" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="the-data"><span class="header-section-number">4</span> The Data</h2>
 <ul>
-<li><strong>Source:</strong> [Name, link, date accessed]</li>
-<li><strong>Collected by, when, and how:</strong> [Who, the time period, the method]</li>
-<li><strong>One row is:</strong> [e.g., one county in one year]</li>
+<li><strong>Source:</strong> <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD">World Bank, GDP (constant 2015 US$)</a>.</li>
+<li><strong>Collected by, when, and how:</strong> The World Bank compiles this indicator from sources including national statistical organizations, central banks, national accounts files, and World Bank estimates. We will record the years available in our downloaded extract.</li>
+<li><strong>One row is:</strong> One country in one year after reshaping the source data into a country-year format.</li>
 <li><strong>Size:</strong> [rows] rows and [variables] variables</li>
 <li><strong>Supports questions:</strong> [If you use more than one dataset, which questions each one supports]</li>
 </ul>
@@ -2424,13 +2436,16 @@ Keep this file and project_templet.scss together in math268/project, with your d
 <h2 class="unnumbered anchored" data-anchor-id="member-contributions">Member Contributions</h2>
 <!-- Rewrite at every milestone: who did what for this milestone (not "we all worked together"). -->
 <ul>
-<li><strong>[Name]:</strong> [Contribution]</li>
+<li><strong>Dylan Cohen:</strong> [Describe actual work completed for this proposal.]</li>
+<li><strong>Parash Khanal:</strong> [Describe actual work completed for this proposal.]</li>
+<li><strong>Livia Leneweaver:</strong> [Describe actual work completed for this proposal.]</li>
+<li><strong>Max Tyree:</strong> [Describe actual work completed for this proposal.]</li>
 </ul>
 </section>
 <section id="ai-use-statement" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="ai-use-statement">AI Use Statement</h2>
 <!-- Rewrite at every milestone: describe any AI use (e.g., debugging help), or write "None." -->
-<p>[Your statement]</p>
+<p>AI assisted with checking the wording and making sure everything matches the criteria given. AI was also used to c Create the README for group use, in order to explain github setup to the group.</p>
 </section>
 
 </main>

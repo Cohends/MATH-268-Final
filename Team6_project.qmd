@@ -1,5 +1,5 @@
 ---
-title: "[Your title: your main question or, later, your main finding]"
+title: "What is the relationship between countries education spending and the return on GDP?"
 subtitle: "Math 268 Final Project · Team 6"
 author: "Dylan Cohen, Parash Khanal, Livia Leneweaver, Max Tyree"
 date: today
@@ -49,6 +49,10 @@ library(here)
 ```{r data}
 # Read the raw data. Keep the raw file unchanged; do all cleaning in code.
 # raw <- read_csv(here("project", "data", "your_file.csv"))
+
+education_raw <- read_csv(here("data", "education_spending.csv"), show_col_types = FALSE)
+
+gdp_raw <- read_csv(here("data", "real_gdp.csv"), show_col_types = FALSE)
 ```
 
 ## Introduction
@@ -57,15 +61,24 @@ library(here)
      one or two existing analyses (with links) and what your project does differently.
      Final report: start with your main finding in plain language, before any chart. -->
 
-[Why this matters, with a concrete number.]
+### Why it matters
 
-[What is new: existing analyses and how your project differs.]
+Countries spend money on education, and we want to look at the relationship between education spending and the return on GDP. From 2015 to 2021, the United States’ spending on education as a share of GDP increased by only 0.5 percentage points, from 4.9% to 5.4%, while Sweden’s increased from 7.5% to 7.6%. The United States’ GDP in 2015 was 18.3 trillion dollars, and in 2021 it was 20.95 trillion dollars. Sweden’s GDP in 2015 was 501.6 billion dollars, and in 2021 it was 562.42 billion dollars.
+
+Sources: [Our World in Data, Education Spending](https://ourworldindata.org/financing-education) and [World Bank, GDP (constant 2015 US$)](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD).
+
+### What is new
+
+Comparing and analyzing these data allows us to explore the relationship between education spending and economic growth. Previous analyses have graphed education spending as a share of GDP across time points and countries. This is helpful in understanding how much each country spends on education relative to its economy. Our approach differs in that we want to see how this spending relates to a country’s GDP returns.
+
 
 ## Main Question
 
 <!-- One question about the real world: clear, concise, focused, not yes/no, arguable. -->
 
-**Main question:** [Your main question]
+**Main question:** What is the relationship between countries’ education spending and the return on GDP?
+
+For this project, we define “return on GDP” as subsequent real GDP growth. We will examine how government education spending as a percentage of GDP is associated with growth over the following one, three, and five years. We will interpret these comparisons as associations, not proof that education spending caused the growth.
 
 ## Follow-up Questions
 
@@ -83,9 +96,9 @@ library(here)
 
 ## The Data
 
-- **Source:** [Name, link, date accessed]
-- **Collected by, when, and how:** [Who, the time period, the method]
-- **One row is:** [e.g., one county in one year]
+- **Source:** [World Bank, GDP (constant 2015 US$)](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD).
+- **Collected by, when, and how:** The World Bank compiles this indicator from sources including national statistical organizations, central banks, national accounts files, and World Bank estimates. We will record the years available in our downloaded extract.
+- **One row is:** One country in one year after reshaping the source data into a country-year format.
 - **Size:** [rows] rows and [variables] variables
 - **Supports questions:** [If you use more than one dataset, which questions each one supports]
 
@@ -142,10 +155,13 @@ library(here)
 
 <!-- Rewrite at every milestone: who did what for this milestone (not "we all worked together"). -->
 
-- **[Name]:** [Contribution]
+- **Dylan Cohen:** [Describe actual work completed for this proposal.]
+- **Parash Khanal:** [Describe actual work completed for this proposal.]
+- **Livia Leneweaver:** [Describe actual work completed for this proposal.]
+- **Max Tyree:** [Describe actual work completed for this proposal.]
 
 ## AI Use Statement {.unnumbered}
 
 <!-- Rewrite at every milestone: describe any AI use (e.g., debugging help), or write "None." -->
 
-[Your statement]
+AI assisted with checking the wording and making sure everything matches the criteria given. AI was also used to c Create the README for group use, in order to explain github setup to the group. 
