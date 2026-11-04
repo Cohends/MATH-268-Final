@@ -52,7 +52,7 @@ library(here)
 
 education_raw <- read_csv(here("data", "education_spending.csv"), show_col_types = FALSE)
 
-gdp_raw <- read_csv(here("data", "real_gdp.csv"), show_col_types = FALSE)
+gdp_raw <- read_csv(here("data", "real_gdp.csv"), skip = 4, show_col_types = FALSE)
 ```
 
 ## Introduction
@@ -63,14 +63,13 @@ gdp_raw <- read_csv(here("data", "real_gdp.csv"), show_col_types = FALSE)
 
 ### Why it matters
 
-Countries spend money on education, and we want to look at the relationship between education spending and the return on GDP. From 2015 to 2021, the United States’ spending on education as a share of GDP increased by only 0.5 percentage points, from 4.9% to 5.4%, while Sweden’s increased from 7.5% to 7.6%. The United States’ GDP in 2015 was 18.3 trillion dollars, and in 2021 it was 20.95 trillion dollars. Sweden’s GDP in 2015 was 501.6 billion dollars, and in 2021 it was 562.42 billion dollars.
+Countries spend money on education, we want to look and see the relationship between education spending and the return to a country’s economy in the form of GDP. From 2015 to 2021, the US’s total spending on education as a share of GDP averaged 5.15%, while other countries such as the Democratic Republic of the Congo (DRC) averaged 13.1%. From 2015 to 2021, the United State’s GDP increased 14.48% (18.3 to 20.95 trillion), and DRC saw a GDP increase of 215.94% (37.21 trillion to 117.56 trillion) in that same time period. We want to see if this trend of education spending vs GDP returns holds across countries all over the world.
 
 Sources: [Our World in Data, Education Spending](https://ourworldindata.org/financing-education) and [World Bank, GDP (constant 2015 US$)](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD).
 
 ### What is new
 
-Comparing and analyzing these data allows us to explore the relationship between education spending and economic growth. Previous analyses have graphed education spending as a share of GDP across time points and countries. This is helpful in understanding how much each country spends on education relative to its economy. Our approach differs in that we want to see how this spending relates to a country’s GDP returns.
-
+Comparing and analyzing this data allows us to interpret how effective education spending is. Previous analyses have graphed education spending as a share of GDP across timepoints and countries. This is helpful in understanding how much each country values education monetarily. Our approach differs in that we want to see how this spending actually benefits a country in terms of GDP returns.
 
 ## Main Question
 
@@ -89,22 +88,45 @@ For this project, we define “return on GDP” as subsequent real GDP growth. W
 
 | # | Follow-up question | Job | Evidence (course topic) |
 |:--|:--|:--|:--|
-| 1 | [Question] | [Job] | [Chart or statistic, variables (topic)] |
-| 2 | [Question] | [Job] | [Chart or statistic, variables (topic)] |
-| 3 | [Question] | [Job] | [Chart or statistic, variables (topic)] |
-| 4 | [Question] | [Job] | [Chart or statistic, variables (topic)] |
+| 1 | Do higher spending countries see a greater GDP return across a 5 year period | Establishes | [Chart or statistic, variables (topic) |
+| 2 | Can we trust the country labels and the data | Stress-test | [Chart or statistic, variables (topic)] |
+| 3 | Is the U.S.’ growth greater or less than what is expected for share of education? | Applies | [Chart or statistic, variables (topic)] |
+| 4 | Does the timing of education spending matter?  | Extends | [Chart or statistic, variables (topic)] |
 
 ## The Data
 
-- **Source:** [World Bank, GDP (constant 2015 US$)](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD).
-- **Collected by, when, and how:** The World Bank compiles this indicator from sources including national statistical organizations, central banks, national accounts files, and World Bank estimates. We will record the years available in our downloaded extract.
-- **One row is:** One country in one year after reshaping the source data into a country-year format.
-- **Size:** [rows] rows and [variables] variables
-- **Supports questions:** [If you use more than one dataset, which questions each one supports]
+### Education-spending variables
+
+The code renames the original education columns to the names below. These variables are used in `education` and `education_clean`.
 
 | Variable | Type | Meaning |
 |:--|:--|:--|
-| [name] | [numerical / categorical / date] | [what it measures, units] |
+| `country` | Categorical | Country or entity name, originally `Entity`. |
+| `code` | Categorical | Entity identifier, originally `Code`. |
+| `year` | Numerical: calendar year | Observation year, originally `Year`. |
+| `edu_spending_pct` | Numerical | Government education spending as a percentage of GDP, originally `Total across all levels of education`. |
+
+### Real GDP variables
+
+The code selects and reshapes the original GDP columns into the names below. These variables are used in `gdp`.
+
+| Variable | Type | Meaning |
+|:--|:--|:--|
+| `country` | Categorical | Country or entity name, originally `Country Name`. |
+| `code` | Categorical | Entity identifier, originally `Country Code`. |
+| `year` | Numerical: calendar year | Year taken from the original year-column names. |
+| `real_gdp` | Numerical | GDP in constant 2015 US dollars. |
+
+### Data-quality variables
+
+These additional variables are created for the coverage checks and charts.
+
+| Variable | Type | Meaning |
+|:--|:--|:--|
+| `n` | Numerical: count | Number of observations per code in `edu_years`, or number of rows per year in the coverage chart. |
+| `decade` | Categorical | Decade containing each observation year, used to group the boxplots. |
+
+We will join the education and GDP data using `code` and `year`. The current code does not yet join the datasets or calculate subsequent GDP growth.
 
 ## Data Quality
 
