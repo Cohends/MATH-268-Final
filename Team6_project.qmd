@@ -88,10 +88,10 @@ For this project, we define “return on GDP” as subsequent real GDP growth. W
 
 | # | Follow-up question | Job | Evidence (course topic) |
 |:--|:--|:--|:--|
-| 1 | Do higher spending countries see a greater GDP return across a 5 year period | Establishes | [Chart or statistic, variables (topic) |
-| 2 | Can we trust the country labels and the data | Stress-test | [Chart or statistic, variables (topic)] |
-| 3 | Is the U.S.’ growth greater or less than what is expected for share of education? | Applies | [Chart or statistic, variables (topic)] |
-| 4 | Does the timing of education spending matter?  | Extends | [Chart or statistic, variables (topic)] |
+| 1 | Do higher spending countries see a greater GDP return across a 5 year period | Establishes | [**scatterplot** to show the trend (Distribution) |
+| 2 | Does the relationship between education spending and GDP growth differ in small and large economies? | Stress-test | [**box plot** separating low and high spending (Messy Data)] |
+| 3 | Is the U.S.’ growth greater or less than what is expected for share of education? | Applies | [**bar chart** comparing actual and expected growth (Relationships)] |
+| 4 | Does the timing of education spending matter?  | Extends | [**line graph** of total GDP for different groups (over years) (Extrapolation)] |
 
 ## The Data
 
