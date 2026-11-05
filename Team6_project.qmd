@@ -177,13 +177,14 @@ We will join the education and GDP data using `code` and `year`. The current cod
 
 <!-- Rewrite at every milestone: who did what for this milestone (not "we all worked together"). -->
 
-- **Dylan Cohen:** [Describe actual work completed for this proposal.]
-- **Parash Khanal:** [Describe actual work completed for this proposal.]
-- **Livia Leneweaver:** [Describe actual work completed for this proposal.]
-- **Max Tyree:** [Describe actual work completed for this proposal.]
+- **Dylan Cohen:** Set up github, polished data section, collaborated with introduction and questions.
+- **Parash Khanal:** Set up data quality portion as well as worked through introduction and questions.
+- **Livia Leneweaver:** Worked and collaborated on main question/introduction, follow up questions and tweaking to better fit job and evidence to use.
+- **Max Tyree:** Helped write introduction/find specific comparisons, wrote and contributed to follow up questions, helped specify how we will answer the main question.
 
 ## AI Use Statement {.unnumbered}
 
 <!-- Rewrite at every milestone: describe any AI use (e.g., debugging help), or write "None." -->
 
-AI assisted with checking the wording and making sure everything matches the criteria given. AI was also used to c Create the README for group use, in order to explain github setup to the group. 
+Dylan - AI assisted with checking the wording and making sure everything matches the criteria given. AI was also used to create the README for group use, in order to explain github setup to the group. 
+Parash - Used AI to help build some of the data quality analysis 
