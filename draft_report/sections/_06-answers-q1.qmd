@@ -1,0 +1,14 @@
+<!-- OWNER: Max. Header: the finding, as a sentence. One or two charts, each with a title that makes a point.
+     Paragraph: claim, specifics (numbers from your output), why.
+     Use objects from earlier sections (gdp, education_clean); do not re-read the data.
+     Prefix every chunk label with q1- so labels stay unique across files. -->
+
+### [Header: the finding for Question 1, as a sentence]
+
+**Question 1:** Do higher-spending countries see a greater GDP return across a 5-year period?
+
+```{r q1-chart}
+# Code for the one or two charts and the numbers (Relationships)
+```
+
+[Paragraph: claim, specifics, why.]

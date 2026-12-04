@@ -1,0 +1,14 @@
+<!-- OWNER: Dylan. Header: the finding, as a sentence. One or two charts, each with a title that makes a point.
+     Paragraph: claim, specifics (numbers from your output), why.
+     Use objects from earlier sections (gdp, education_clean); do not re-read the data.
+     Prefix every chunk label with q2- so labels stay unique across files. -->
+
+### [Header: the finding for Question 2, as a sentence]
+
+**Question 2:** Does the GDP return change with the time horizon?
+
+```{r q2-chart}
+# Code for the one or two charts and the numbers (Time)
+```
+
+[Paragraph: claim, specifics, why.]

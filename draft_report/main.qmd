@@ -1,0 +1,71 @@
+---
+title: "What is the relationship between countries' education spending and the return on GDP?"
+subtitle: "Math 268 Final Project · Team 6"
+author: "Dylan Cohen, Parash Khanal, Livia Leneweaver, Max Tyree"
+date: today
+format:
+  html:
+    theme: [spacelab, "project_templet.scss"]
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    code-fold: true
+    code-summary: "Show code"
+    df-print: tibble
+    language:
+      title-block-published: "Date Submitted"
+execute:
+  warning: false
+  message: false
+---
+
+<!--
+WORKING FILE. Edit only your own file in sections/. Section files have no YAML header.
+Chunk labels must be unique across all files: prefix them (setup-, dq-, q1-, q2-, q3-, q5-).
+To submit: run flatten.R, render Team02-06_project.qmd, and upload that .qmd and .html plus data/.
+
+  Section                       Draft report                 Owner
+  Changes Since the Proposal    new                          -
+  1 Introduction                update                       Livi
+  2 Main Question               no change                    -
+  3 Follow-up Questions         Evidence = what was used     -
+  4 The Data                    update                       Parash
+  5 Data Quality                checks + cleaning in code    Parash
+  6 Answers                     Q1, Q2, Q3, Q5 (4 of 5)      Max, Dylan, Livi, Parash
+  7 Conclusion                  plan for Q4                  Max
+  Contributions, AI use         rewrite                      everyone
+
+SUBMIT BY DECEMBER 7, 11:59 PM.
+-->
+
+{{< include sections/_00-setup.qmd >}}
+
+{{< include sections/_00-changes.qmd >}}
+
+{{< include sections/_01-introduction.qmd >}}
+
+{{< include sections/_02-main-question.qmd >}}
+
+{{< include sections/_03-follow-up-questions.qmd >}}
+
+{{< include sections/_04-the-data.qmd >}}
+
+{{< include sections/_05-data-quality.qmd >}}
+
+## Answers
+
+<!-- Each answer: header = finding as a sentence; 1-2 charts with titles that make a point;
+     paragraph = claim, specifics (numbers from code), why. -->
+
+{{< include sections/_06-answers-q1.qmd >}}
+
+{{< include sections/_06-answers-q2.qmd >}}
+
+{{< include sections/_06-answers-q3.qmd >}}
+
+{{< include sections/_06-answers-q5.qmd >}}
+
+{{< include sections/_07-conclusion.qmd >}}
+
+{{< include sections/_08-contributions-ai.qmd >}}

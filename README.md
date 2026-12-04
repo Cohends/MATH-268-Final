@@ -237,6 +237,94 @@ here("data", "your_file.csv")
 
 Agree on one folder structure and use it consistently.
 
+## Draft Report: How It Works
+
+The draft report lives in `draft_report/`. Instead of one big `.qmd` that
+everyone edits, each section is its own file. You edit only your section,
+which keeps merge conflicts rare.
+
+**Due: December 7, 11:59 pm.**
+
+### Folder layout
+
+```text
+draft_report/
+├── main.qmd                       ← working file: YAML + include lines only
+├── flatten.R                      ← builds the single file we submit
+├── project_templet.scss
+├── data/                          ← education_spending.csv, real_gdp.csv
+└── sections/
+    ├── _00-setup.qmd              Parash    packages + raw data
+    ├── _00-changes.qmd            —         changes since the proposal
+    ├── _01-introduction.qmd       Livi      review against the evaluation
+    ├── _02-main-question.qmd      —         no change
+    ├── _03-follow-up-questions.qmd          each owner fills in their Evidence row
+    ├── _04-the-data.qmd           Parash
+    ├── _05-data-quality.qmd       Parash    cleaning code lives here
+    ├── _06-answers-q1.qmd         Max
+    ├── _06-answers-q2.qmd         Dylan
+    ├── _06-answers-q3.qmd         Livi
+    ├── _06-answers-q5.qmd         Parash
+    ├── _07-conclusion.qmd         Max       plan for Question 4
+    └── _08-contributions-ai.qmd   everyone  edit only your own bullet
+```
+
+`main.qmd` pulls each section in with a line like
+`{{< include sections/_06-answers-q1.qmd >}}`. Quarto pastes the file's
+contents in at that spot when you render.
+
+### Working on your section
+
+1. Pull before you start.
+2. Open your file in `draft_report/sections/` and edit only that file.
+3. To see your work, open `draft_report/main.qmd` and click Render.
+   Section files cannot be rendered on their own.
+4. Commit and push your section file.
+
+Rules for section files:
+
+- **No YAML header and no `library()` calls.** Packages and data are loaded
+  once in `_00-setup.qmd`. Ask Parash to add a package there if you need one.
+- **Do not re-read the data.** Use the objects that earlier sections create:
+  `education_raw` and `gdp_raw` (setup), and `gdp`, `education` and
+  `education_clean` (Data Quality).
+- **Chunk labels must be unique across all files.** One duplicate label anywhere
+  breaks the render for everyone. Prefix your labels with your section:
+  `q1-`, `q2-`, `q3-`, `q5-` or `dq-`. For example, use `q1-scatter`, not `scatter`.
+- **Use `###` headings inside Answers.** The `## Answers` heading is already in
+  `main.qmd`.
+- **Code that only your question needs goes in your own file,** not in setup
+  or Data Quality.
+
+Only one person should edit `main.qmd` (adding or reordering include lines).
+Say so in the group chat before changing it.
+
+### Submitting
+
+Canvas takes a single `.qmd`, so the sections have to be merged first. One
+person does this after everyone has pushed:
+
+1. Pull everyone's work.
+2. In the RStudio Console, run:
+
+   ```r
+   source(here::here("draft_report", "flatten.R"))
+   ```
+
+   This writes `draft_report/Team02-06_project.qmd`, with every include
+   replaced by that section's text.
+3. Open `Team02-06_project.qmd` and click Render.
+4. Open the HTML and check that every section shows up.
+5. Upload `Team02-06_project.qmd`, `Team02-06_project.html` and the two CSV
+   files in `draft_report/data/` to Canvas.
+
+`Team02-06_project.qmd` and the rendered HTML are gitignored, so they are
+never committed. **Never edit `Team02-06_project.qmd` directly:** it is
+rebuilt from the section files every time you run `flatten.R`.
+
+Each member also completes the peer evaluation survey (PE_DraftRepo on Canvas)
+by Tuesday, December 8, 11:59 pm.
+
 ## Proposal Checklist
 
 ### Introduction

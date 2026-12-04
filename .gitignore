@@ -4,3 +4,9 @@
 .Ruserdata
 Team6_project.qmd
 data_quality.html
+.DS_Store
+
+# Draft report: generated at submission time by draft_report/flatten.R
+draft_report/Team02-06_project.qmd
+draft_report/*.html
+draft_report/*_files/

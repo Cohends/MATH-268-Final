@@ -1,0 +1,36 @@
+<!-- OWNER: Parash. Draft report: update with new variables or sources, and any issues raised in feedback. -->
+
+## The Data
+
+### Education-spending variables
+
+The code renames the original education columns to the names below. These variables are used in `education` and `education_clean`.
+
+| Variable | Type | Meaning |
+|:--|:--|:--|
+| `country` | Categorical | Country or entity name, originally `Entity`. |
+| `code` | Categorical | Entity identifier, originally `Code`. |
+| `year` | Numerical: calendar year | Observation year, originally `Year`. |
+| `edu_spending_pct` | Numerical | Government education spending as a percentage of GDP, originally `Total across all levels of education`. |
+
+### Real GDP variables
+
+The code selects and reshapes the original GDP columns into the names below. These variables are used in `gdp`.
+
+| Variable | Type | Meaning |
+|:--|:--|:--|
+| `country` | Categorical | Country or entity name, originally `Country Name`. |
+| `code` | Categorical | Entity identifier, originally `Country Code`. |
+| `year` | Numerical: calendar year | Year taken from the original year-column names. |
+| `real_gdp` | Numerical | GDP in constant 2015 US dollars. |
+
+### Data-quality variables
+
+These additional variables are created for the coverage checks and charts.
+
+| Variable | Type | Meaning |
+|:--|:--|:--|
+| `n` | Numerical: count | Number of observations per code in `edu_years`, or number of rows per year in the coverage chart. |
+| `decade` | Categorical | Decade containing each observation year, used to group the boxplots. |
+
+We will join the education and GDP data using `code` and `year`. The current code does not yet join the datasets or calculate subsequent GDP growth.

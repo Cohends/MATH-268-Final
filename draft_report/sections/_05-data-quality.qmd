@@ -1,0 +1,78 @@
+<!-- OWNER: Parash. Draft report: checks done, with numbers; state each cleaning decision and do it in code.
+     Objects created here (gdp, education, education_clean) are used by the Answers sections. -->
+
+## Data Quality
+
+```{r dq-tidy}
+# Codes for World Bank country groups (regions, income levels, "World"), not
+# individual countries. We remove them so they aren't counted as countries
+# or double-count GDP.
+wb_aggregates <- c(
+  "AFE", "AFW", "ARB", "CEB", "CSS", "EAP", "EAR", "EAS", "ECA", "ECS",
+  "EMU", "EUU", "FCV", "HIC", "HPC", "IBD", "IBT", "IDA", "IDB", "IDX",
+  "INX", "LAC", "LCN", "LDC", "LIC", "LMC", "LMY", "LTE", "MEA", "MIC",
+  "MNA", "NAC", "OED", "OSS", "PRE", "PSS", "PST", "SAS", "SSA", "SSF",
+  "SST", "TEA", "TEC", "TLA", "TMN", "TSA", "TSS", "UMC", "WLD"
+)
+
+gdp <- gdp_raw %>%
+  select(country = `Country Name`, code = `Country Code`, matches("^\\d{4}$")) %>%
+  filter(!code %in% wb_aggregates) %>%
+  pivot_longer(matches("^\\d{4}$"), names_to = "year", values_to = "real_gdp") %>%
+  mutate(year = as.integer(year)) %>%
+  filter(!is.na(real_gdp))
+
+education <- education_raw %>%
+  rename(country = Entity, code = Code, year = Year,
+         edu_spending_pct = `Total across all levels of education`) %>%
+  mutate(year = as.integer(year))
+```
+
+### Missing values
+
+```{r dq-missing}
+edu_years <- education %>% count(code)
+```
+
+The education data only include years a country reported. The typical country has `r median(edu_years$n)` years of data, and coverage is thin before the late 1990s. Some large economies (China, France, the US) have long gaps. GDP is mostly complete after 1990, but small territories and conflict-affected countries (Syria, Yemen, Afghanistan) are often missing.
+
+```{r fig-dq-coverage}
+#| fig-cap: "Number of countries with education spending data, by year"
+education %>%
+  filter(year >= 1970) %>%
+  count(year) %>%
+  ggplot(aes(x = year, y = n)) +
+  geom_col(fill = "steelblue") +
+  labs(x = "Year", y = "Countries reporting") +
+  theme_minimal()
+```
+
+### Unknown codes
+
+Neither file uses placeholder codes like -99. The GDP file includes `r length(wb_aggregates)` regional and income groups (such as "World"), which we removed. Somalia's education values (about 0.000005% of GDP) looked like a unit error, so we dropped them.
+
+### Outliers
+
+```{r fig-dq-boxplot}
+#| fig-cap: "Education spending as a share of GDP, by decade"
+education %>%
+  filter(year >= 1970) %>%
+  mutate(decade = factor(floor(year / 10) * 10)) %>%
+  ggplot(aes(x = decade, y = edu_spending_pct)) +
+  geom_boxplot(fill = "steelblue", alpha = 0.4) +
+  coord_cartesian(ylim = c(0, 17)) +
+  labs(x = "Decade", y = "Education spending (% of GDP)") +
+  theme_minimal()
+```
+
+Most high values come from small island states like Kiribati and Tuvalu and look real, so we keep them. Micronesia in 1972 (66.9%) is likely an error, so we drop it.
+
+```{r dq-clean}
+education_clean <- education %>%
+  filter(!(code == "SOM" & edu_spending_pct < 0.001)) %>%
+  filter(!(code == "FSM" & year == 1972))
+```
+
+### Credibility and limits
+
+The GDP data come from the World Bank and the education data from Our World in Data, both widely used sources. Countries that report education spending tend to be larger and more stable, so poorer and conflict-affected countries are underrepresented. The data only count government spending, not private. Finally, the data can show whether education spending and GDP growth are related, but not that spending causes growth.

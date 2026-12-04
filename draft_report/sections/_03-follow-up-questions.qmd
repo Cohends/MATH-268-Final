@@ -1,0 +1,12 @@
+<!-- Draft report: the Evidence column shows what you ACTUALLY used.
+     Each answer's owner fills in their own row. -->
+
+## Follow-up Questions
+
+| # | Follow-up question | Job | Evidence & variables (course topic) |
+|:--|:--|:--|:--|
+| 1 | Do higher-spending countries see a greater GDP return across a 5-year period? | Establishes | [chart], `edu_spending_pct` vs. 5-year GDP growth (Relationships) |
+| 2 | Does the GDP return change with the time horizon? | Stress-tests | [chart], growth over 1, 3, and 5 years (Time) |
+| 3 | Does the relationship between education spending and GDP growth differ in small and large economies? | Stress-tests | [chart], `edu_spending_pct`, growth, `real_gdp` size groups (Relationships) |
+| 4 | Is the U.S.' growth greater or less than what is expected for its education spending? | Applies | [planned: chart] (Relationships) |
+| 5 | When a country raises its spending, does its growth follow? | Extends | k-means clusters on [variables] (Clusters) |

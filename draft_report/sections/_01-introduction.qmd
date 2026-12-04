@@ -1,0 +1,13 @@
+<!-- OWNER: Livi. Draft report: update, and review against the proposal evaluation. -->
+
+## Introduction
+
+### Why it matters
+
+Countries spend money on education, we want to look and see the relationship between education spending and the return to a country’s economy in the form of GDP. From 2015 to 2021, the US’s total spending on education as a share of GDP averaged 5.15%, while other countries such as the Democratic Republic of the Congo (DRC) averaged 13.1%. From 2015 to 2021, the United State’s GDP increased 14.48% (18.3 to 20.95 trillion), and DRC saw a GDP increase of 215.94% (37.21 trillion to 117.56 trillion) in that same time period. We want to see if this trend of education spending vs GDP returns holds across countries all over the world.
+
+Sources: [Our World in Data, Education Spending](https://ourworldindata.org/financing-education) and [World Bank, GDP (constant 2015 US$)](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD).
+
+### What is new
+
+Comparing and analyzing this data allows us to interpret how effective education spending is. Previous analyses have graphed education spending as a share of GDP across timepoints and countries. This is helpful in understanding how much each country values education monetarily. Our approach differs in that we want to see how this spending actually benefits a country in terms of GDP returns.

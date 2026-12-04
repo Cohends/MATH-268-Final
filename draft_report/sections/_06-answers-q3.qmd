@@ -1,0 +1,14 @@
+<!-- OWNER: Livi. Header: the finding, as a sentence. One or two charts, each with a title that makes a point.
+     Paragraph: claim, specifics (numbers from your output), why.
+     Use objects from earlier sections (gdp, education_clean); do not re-read the data.
+     Prefix every chunk label with q3- so labels stay unique across files. -->
+
+### [Header: the finding for Question 3, as a sentence]
+
+**Question 3:** Does the relationship between education spending and GDP growth differ in small and large economies?
+
+```{r q3-chart}
+# Code for the one or two charts and the numbers (Relationships)
+```
+
+[Paragraph: claim, specifics, why.]

@@ -1,0 +1,7 @@
+## Changes Since the Proposal {.unnumbered}
+
+- The data is now read and cleaned inside the QMD.
+- Follow-up question 1 changed from Distributions to Relationships.
+- Original question 4 was a better stress test, so we made it more specific and moved it to question 2.
+- Original question 2 is now question 3, so the questions build a clearer narrative.
+- Question 5 is new and uses k-means clustering.

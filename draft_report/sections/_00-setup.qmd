@@ -1,0 +1,16 @@
+<!-- OWNER: Parash. Packages and raw data only. Cleaning happens in _05-data-quality.qmd. -->
+
+```{r setup-packages}
+# Load every package you use here
+library(tidyverse)
+library(here)
+```
+
+```{r setup-data}
+# Read the raw data. Keep the raw files unchanged; do all cleaning in code.
+education_raw <- read_csv(here("draft_report", "data", "education_spending.csv"),
+                          show_col_types = FALSE)
+
+gdp_raw <- read_csv(here("draft_report", "data", "real_gdp.csv"),
+                    skip = 4, show_col_types = FALSE, name_repair = "unique_quiet")
+```

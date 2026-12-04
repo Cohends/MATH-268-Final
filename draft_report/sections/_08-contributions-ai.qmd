@@ -1,0 +1,18 @@
+<!-- EVERYONE: rewrite your own bullet for the draft report (who did what, not "we all worked together").
+     Edit only your own line to avoid merge conflicts. -->
+
+## Member Contributions {.unnumbered}
+
+- **Dylan Cohen:** [Contribution]
+- **Parash Khanal:** Set up the draft report so each section is its own file with a named owner, wrote the script that merges the sections into one file for submission, and added instructions for the team to the README. Updated The Data and Data Quality sections, including the code that removes World Bank regional groups and drops the Somalia and Micronesia data errors. Answered follow-up question 5 with k-means clustering.
+- **Livia Leneweaver:** [Contribution]
+- **Max Tyree:** [Contribution]
+
+## AI Use Statement {.unnumbered}
+
+<!-- Describe any AI use (e.g., debugging help), or write "None." -->
+
+- **Dylan Cohen:** [Statement]
+- **Parash Khanal:** Used Claude (Anthropic) to split the report into one file per section, write the R script that merges them for submission, and draft the README instructions. I reviewed and tested the result by rendering it. Claude also helped build parts of the data-quality code during the proposal; I checked the results against the raw data.
+- **Livia Leneweaver:** [Statement]
+- **Max Tyree:** [Statement]

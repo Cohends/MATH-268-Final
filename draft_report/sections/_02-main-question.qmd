@@ -1,0 +1,5 @@
+## Main Question
+
+**Main question:** What is the relationship between countries’ education spending and the return on GDP?
+
+For this project, we define “return on GDP” as subsequent real GDP growth. We will examine how government education spending as a percentage of GDP is associated with growth over the following one, three, and five years. We will interpret these comparisons as associations, not proof that education spending caused the growth.
