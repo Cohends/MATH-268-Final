@@ -10,3 +10,14 @@ data_quality.html
 draft_report/Team02-06_project.qmd
 draft_report/*.html
 draft_report/*_files/
+
+# Figures and rendered images (knitr/Quarto output, anywhere in the repo)
+figure/
+figures/
+*_files/
+*_cache/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
