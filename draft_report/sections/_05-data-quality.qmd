@@ -73,6 +73,35 @@ education_clean <- education %>%
   filter(!(code == "FSM" & year == 1972))
 ```
 
+### Joining the data
+
+```{r dq-growth}
+# GDP k years later, lined up with the starting year
+gdp_future <- function(k) {
+  gdp %>%
+    transmute(code, year = year - k, real_gdp_future = real_gdp)
+}
+
+gdp_growth <- gdp %>%
+  left_join(gdp_future(1) %>% rename(gdp_plus1 = real_gdp_future), by = c("code", "year")) %>%
+  left_join(gdp_future(3) %>% rename(gdp_plus3 = real_gdp_future), by = c("code", "year")) %>%
+  left_join(gdp_future(5) %>% rename(gdp_plus5 = real_gdp_future), by = c("code", "year")) %>%
+  mutate(
+    growth_1yr = (gdp_plus1 / real_gdp - 1) * 100,
+    growth_3yr = (gdp_plus3 / real_gdp - 1) * 100,
+    growth_5yr = (gdp_plus5 / real_gdp - 1) * 100
+  ) %>%
+  select(code, year, real_gdp, growth_1yr, growth_3yr, growth_5yr)
+```
+
+```{r dq-join}
+# One row per country-year that has both education spending and GDP
+edu_gdp <- education_clean %>%
+  inner_join(gdp_growth, by = c("code", "year"))
+```
+
+Joining the two sources by country code and year leaves `r nrow(edu_gdp)` country-years for `r n_distinct(edu_gdp$code)` countries. Five-year growth is missing for `r sum(is.na(edu_gdp$growth_5yr))` of these rows, where GDP five years later is not in the data (the most recent years, or countries with gaps in GDP).
+
 ### Credibility and limits
 
 The GDP data come from the World Bank and the education data from Our World in Data, both widely used sources. Countries that report education spending tend to be larger and more stable, so poorer and conflict-affected countries are underrepresented. The data only count government spending, not private. Finally, the data can show whether education spending and GDP growth are related, but not that spending causes growth.
