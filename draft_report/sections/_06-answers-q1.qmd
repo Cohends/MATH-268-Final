@@ -3,12 +3,43 @@
      Use objects from earlier sections (gdp, education_clean); do not re-read the data.
      Prefix every chunk label with q1- so labels stay unique across files. -->
 
-### [Header: the finding for Question 1, as a sentence]
-
 **Question 1:** Do higher-spending countries see a greater GDP return across a 5-year period?
 
 ```{r q1-chart}
 # Code for the one or two charts and the numbers (Relationships)
+
+fit_edu_gdp <- lm(growth_5yr ~ edu_spending_pct, data = edu_gdp, na.rm = TRUE)
+slope_edu_gdp <- coef(fit_edu_gdp)
+p_edu_gdp <- summary(fit_edu_gdp)$coefficients[2,4]
+
+r_edu_gdp <- edu_gdp |> 
+  summarize(r = cor(edu_spending_pct, growth_5yr, use = "complete.obs"))
+R2_edu_gdp <- r_edu_gdp^2
+
+edu_gdp |>
+  ggplot(aes(x = edu_spending_pct, y = growth_5yr)) +
+  theme_minimal() +
+  geom_point(na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, na.rm = TRUE) +
+  annotate(color = "steelblue",
+           "text",
+           size = 5,
+           fontface = "bold",
+           x = 2,
+           y = 250,
+           label = paste0(
+             "r = ", round(r_edu_gdp, 3), "\n", 
+             "R^2 = ", round(R2_edu_gdp, 3), "\n", 
+           "p = ", formatC(p_edu_gdp, format = "e", digits = 3))
+           ) +
+  labs(x = "Education Spending (%)",
+       y = "5-Year GDP Growth (%)",
+       title = "Education spending weakly predicts  negative 5-year GDP growth",
+       subtitle = "low p value suggests weak trend is statistically significant",
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
+
 ```
 
-[Paragraph: claim, specifics, why.]
+### Education spending exhibits a weak negative correlation with 5-year GDP growth
+
+The r value of -0.101 suggests a very weak negative correlation between education spending and GDP growth over the next 5 years. The $R^2$ value of 0.01 means that a linear model of education spending against 5 year GDP growth only predicts about 1% of the deviation from the 5 year GDP growth mean. However, the p value being so low (on the magnitude of $10^-12$) means that we can be VERY confident that education spending has a weak negative correlation with 5 year GDP growth. Although we assumed that greater spending on education would increase a country's productivity and hence their GDP, the data suggest this is not the full story. One possibility for these results is that in 5 years a lot can happen, and maybe education spending characteristically increases 5 years before an economic downturn.
