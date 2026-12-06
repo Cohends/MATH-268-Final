@@ -7,8 +7,78 @@
 
 **Question 5:** When a country raises its spending, does its growth follow?
 
-```{r q5-chart}
-# Code for the one or two charts and the numbers (Clusters: k-means)
+To check whether growth follows a rise in spending, we used two periods. For each country, we measured the change in education spending from 2000 to 2010 (which is the slope of its yearly values, in percentage points of GDP per decade, for countries with at least 5 years of data). Then, we measured its average yearly real GDP growth over the following period, 2010 to 2019, stopping before the 2020 COVID drop. We ran k-means on these two variables after scaling them.
+
+```{r q5-data}
+# Spending change (2000-2010): slope of spending on year, per decade
+q5_spend <- education_clean %>%
+  filter(year <= 2010, year >= 2000) %>%
+  group_by(code, country) %>%
+  filter(n() >= 5) %>%
+  summarise(spend_change = coef(
+                           lm(edu_spending_pct ~ year))[["year"]] * 10,
+                           .groups = "drop")
+
+# Average yearly real GDP growth 2010-2019
+q5_growth <- gdp %>%
+  filter(year %in% c(2010, 2019)) %>%
+  pivot_wider(id_cols = code,
+              names_from = year,
+              names_prefix = "gdp_",
+              values_from = real_gdp) %>%
+  mutate(growth_later = ((gdp_2019 / gdp_2010)^(1 / 9) - 1) * 100) %>%
+  filter(!is.na(growth_later)) %>%
+  select(code, growth_later)
+
+#One row per country with both
+q5 <- q5_spend %>%
+  inner_join(q5_growth, by = "code")
+
+q5_cor <- cor(q5$spend_change, q5$growth_later)
+
+# Standardize the two variables
+q5_scaled <- q5 %>%
+  select(spend_change, growth_later) %>%
+  scale()
+rownames(q5_scaled) <- q5$country
 ```
 
-[Paragraph: claim, specifics, why.]
+```{r q5-heatmap}
+#| include: false
+fviz_dist(dist(q5_scaled), show_labels = FALSE)
+```
+```{r q5-elbow}
+#| include: false
+fviz_nbclust(q5_scaled, kmeans, method = "wss")
+```
+
+```{r fig-q5-silhouette}
+#| fig-cap: "Silhouette width peaks at five clusters"
+fviz_nbclust(q5_scaled, kmeans, method = "silhouette")
+```
+
+```{r q5-kmeans}
+set.seed(1234)
+q5_km <- kmeans(q5_scaled, centers = 5, nstart = 25)
+
+q5 <- q5 %>%
+  mutate(cluster = factor(q5_km$cluster))
+
+q5_profile <- q5 %>%
+  group_by(cluster) %>%
+  summarise(n = n(),
+            spend_change = mean(spend_change),
+            growth_later = mean(growth_later))
+q5_profile
+```
+
+```{r fig-q5-clusters}
+#| fig-cap: "Title"
+fviz_cluster(q5_km, data = q5_scaled,
+             geom = "point",
+             ellipse.type = "convex",
+             ggtheme = theme_minimal()) +
+  labs(title = NULL,
+       x = "Spending change, 2000-2010 (standardized)",
+       y = "GDP growth, 2010-2019 (standardized)")
+```

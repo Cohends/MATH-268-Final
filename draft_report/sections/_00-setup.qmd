@@ -4,6 +4,7 @@
 # Load every package you use here
 library(tidyverse)
 library(here)
+library(factoextra)
 ```
 
 ```{r setup-data}
