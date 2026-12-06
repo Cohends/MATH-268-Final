@@ -7,8 +7,68 @@
 
 **Question 3:** Does the relationship between education spending and GDP growth differ in small and large economies?
 
-```{r q3-chart}
+```{r q3-data}
 # Code for the one or two charts and the numbers (Relationships)
+# Prepare data
+
+# label size of country (smaller or large econ) = real GDP in 2015 (above or equal to median = large) 
+size_2015 <- edu_gdp %>%
+  filter(year == 2015) %>%
+  mutate(gdp_2015 = real_gdp) %>%
+  select(code, gdp_2015) %>%
+  mutate(large = gdp_2015 >= median(gdp_2015))
+
+# 5 year growth, size to each country, change to average growth per year
+q3_size_growth <- edu_gdp %>%
+  filter(!is.na(growth_5yr)) %>%
+  inner_join(size_2015, by = "code") %>%
+  mutate(growth_5yr_avg = ((1 + growth_5yr / 100)^(1/5) - 1) * 100)
+
+# Compute numbers
+
+# median 2015 real GDP
+size_2015 %>%
+  summarise(median_gdp = median(gdp_2015) / 1000000000)
+
+#countries in each group
+size_2015 %>%
+  count(large)
+
+# all countries combined (r)
+q3_size_growth %>%
+  summarise(r = cor(edu_spending_pct, growth_5yr_avg))
+
+# r AND medians for groups (TRUE = large , FALSE = small)
+q3_size_growth %>%
+  group_by(large) %>%
+  summarise(country_years = n(),
+            r = cor(edu_spending_pct, growth_5yr_avg),
+            median_spending = median(edu_spending_pct),
+            median_growth = median(growth_5yr_avg))
+
+```
+```{r q3-chart}
+#| message: false
+# Code for the one or two charts and the numbers (Relationships)
+# Basic plot
+p <- ggplot(q3_size_growth, aes(x = edu_spending_pct, y = growth_5yr_avg)) +
+  geom_point(aes(color = large), alpha = 0.2) +
+  # all countries represented
+  geom_smooth(method = "lm", se = FALSE,
+              color = "black", linetype = "dashed") +
+  scale_color_manual(values = c("FALSE" = "steelblue",
+                                "TRUE" = "#E6550D")) +
+  labs(subtitle = "Real GDP growth over next 5 years. \nDashed line = all countries combined",
+       x = "Government education spending (% of GDP)",
+       y = "Average yearly GDP growth (%)",
+       color = "Large economy") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+
+# add a line for each group
+p + 
+  geom_smooth(aes(color = large), method = "lm", se = FALSE) +
+  labs(title = "A higher spending does not correlate to faster growth")
 ```
 
 [Paragraph: claim, specifics, why.]
