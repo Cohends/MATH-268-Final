@@ -7,5 +7,8 @@
 
 **Question 4:** Is the U.S.' growth greater or less than what is expected for its education spending?
 
-- **Planned evidence:** [e.g., bar chart of the U.S.' actual vs. expected 5-year growth, using the fit from Question 1 (Relationships)]
-- **Who:** [Name]
+- **Planned evidence:** 
+
+GDP growth for a length of time decided in question 2 (highest R^2) will be graphed against education spending. Years will be averaged to give one data point for each country, and the point for the US will be highlighted in blue. A linear regression line will also be included on the graph, and analysis will focus on how far away from that line the US is compared to other countries. 
+
+- **Who:** Max
