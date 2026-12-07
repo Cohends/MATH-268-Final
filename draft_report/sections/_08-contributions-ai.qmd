@@ -3,7 +3,7 @@
 
 ## Member Contributions {.unnumbered}
 
-- **Dylan Cohen:** [Contribution]
+- **Dylan Cohen:** Answered follow-up question 2 with a header, a slope chart showing the regression of GDP growth on education spending at 1, 3, and 5 years, specific values, and a paragraph discussing whether the horizon changes the result.
 - **Parash Khanal:** Set up the draft report so each section is its own file with a named owner, wrote the script that merges the sections into one file for submission, and added instructions for the team to the README. Updated The Data and Data Quality sections, including the code that removes World Bank regional groups and drops the Somalia and Micronesia data errors. Answered follow-up question 5 with k-means clustering.
 - **Livia Leneweaver:** Updated the introduction and reviewed the proposal evaluation to make appropriate changes. Answered follow up question 3 by setting up data for scatterplot to represent the relationship between average yearly GDP growth and government education spending for large and small economies.
 - **Max Tyree:** Answered follow up question 1 with a header, scatter plot, specific values, and a paragraph discussing the significance of those results. Updated the conclusion with the plan for our remaining follow up question (4). Updated follow up question chart with specific graph I used as evidence for question 1.
@@ -12,7 +12,7 @@
 
 <!-- Describe any AI use (e.g., debugging help), or write "None." -->
 
-- **Dylan Cohen:** [Statement]
+- **Dylan Cohen:** Used Perplexity to help debug the code for follow-up question 2, and to review and tighten the wording of the chart and paragraph.
 - **Parash Khanal:** Used Claude (Anthropic) to split the report into one file per section, write the R script that merges them for submission, and draft the README instructions. I reviewed and tested the result by rendering it. Claude also helped build parts of the data-quality code during the proposal; I checked the results against the raw data.
 - **Livia Leneweaver:** [Statement]
 - **Max Tyree:** Used Google Gemini to understand physical significance of a low p value despite having a low R^2 for graph in follow up question 1.
