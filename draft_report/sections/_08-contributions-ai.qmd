@@ -5,7 +5,7 @@
 
 - **Dylan Cohen:** [Contribution]
 - **Parash Khanal:** Set up the draft report so each section is its own file with a named owner, wrote the script that merges the sections into one file for submission, and added instructions for the team to the README. Updated The Data and Data Quality sections, including the code that removes World Bank regional groups and drops the Somalia and Micronesia data errors. Answered follow-up question 5 with k-means clustering.
-- **Livia Leneweaver:** [Contribution]
+- **Livia Leneweaver:** Updated the introduction and reviewed the proposal evaluation to make appropriate changes. Answered follow up question 3 by setting up data for scatterplot to represent the relationship between average yearly GDP growth and government education spending for large and small economies.
 - **Max Tyree:** Answered follow up question 1 with a header, scatter plot, specific values, and a paragraph discussing the significance of those results. Updated the conclusion with the plan for our remaining follow up question (4). Updated follow up question chart with specific graph I used as evidence for question 1.
 
 ## AI Use Statement {.unnumbered}
