@@ -3,9 +3,11 @@
      Use objects from earlier sections (gdp, education_clean); do not re-read the data.
      Prefix every chunk label with q3- so labels stay unique across files. -->
 
-### [Header: the finding for Question 3, as a sentence]
+### A higher spending does not result in faster yearly GDP growth
 
 **Question 3:** Does the relationship between education spending and GDP growth differ in small and large economies?
+
+Economy size changes the relationship slightly, but neither group shows that higher education spending goes with more rapid growth. In order to determine this relationship, we first started by labeling the size of each economy by comparing each country's real GDP in 2015 to the median of $26.84 billion which gave us a result of 81 small and 82 large economies. Small economies had a very weak correlation of r = -0.03 which shows almost no relationship between education spending and average yearly growth for the next 5 years. Large economies were r = -0.15 which shows a weak and negative correlation. The larger economies had a slightly larger spending median of 4.25% of GDP (vs. small's 3.94%) but a smaller median growth of 3.18% per year (compared to small's 3.41%). This could be because countries with a larger economy may spend a lot on education spending, but as a result of likely being more developed, do not see much change in their growth. Spending and growth likely do have a relationship but, for this data, they are not caused by the other.
 
 ```{r q3-data}
 # Code for the one or two charts and the numbers (Relationships)
@@ -71,4 +73,3 @@ p +
   labs(title = "A higher spending does not correlate to faster growth")
 ```
 
-[Paragraph: claim, specifics, why.]
