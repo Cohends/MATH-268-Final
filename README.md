@@ -319,8 +319,9 @@ person does this after everyone has pushed:
 5. Upload `Team02-06_project.qmd`, `Team02-06_project.html` and the two CSV
    files in `data/` to Canvas (plus `project_templet.scss` if required).
 
-`Team02-06_project.qmd` and the rendered HTML are gitignored, so they are
-never committed. **Never edit `Team02-06_project.qmd` directly:** it is
+`Team02-06_project.qmd` and the rendered HTML are committed so every member
+can download and submit them. After any section changes, run `flatten.R` and
+render again, then commit both files. **Never edit `Team02-06_project.qmd` directly:** it is
 rebuilt from the section files every time you run `flatten.R`.
 
 Each member also completes the peer evaluation survey (PE_DraftRepo on Canvas)

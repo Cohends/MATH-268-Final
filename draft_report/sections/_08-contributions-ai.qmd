@@ -14,5 +14,5 @@
 
 - **Dylan Cohen:** Used Perplexity to help debug the code for follow-up question 2, and to review and tighten the wording of the chart and paragraph.
 - **Parash Khanal:** Used Claude (Anthropic) to split the report into one file per section, write the R script that merges them for submission, and draft the README instructions. I reviewed and tested the result by rendering it. Claude also helped build parts of the data-quality code during the proposal; I checked the results against the raw data.
-- **Livia Leneweaver:** [Statement]
+- **Livia Leneweaver:** Used Claude to help write Console code to check and revise the intro numbers (US and DRC GDP, countries, years). Also used to help explain the average yearly growth formula and debug a chunk label error.
 - **Max Tyree:** Used Google Gemini to understand physical significance of a low p value despite having a low R^2 for graph in follow up question 1.

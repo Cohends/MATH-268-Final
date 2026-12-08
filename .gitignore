@@ -6,9 +6,7 @@ Team6_project.qmd
 data_quality.html
 .DS_Store
 
-# Draft report: generated at submission time by draft_report/flatten.R
-/Team02-06_project.qmd
-/Team02-06_project.html
+# Draft report: Team02-06_project.qmd/.html in the project folder ARE committed so every member can submit them
 draft_report/*.html
 draft_report/*_files/
 
