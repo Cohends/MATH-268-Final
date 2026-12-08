@@ -311,12 +311,13 @@ person does this after everyone has pushed:
    source(here::here("draft_report", "flatten.R"))
    ```
 
-   This writes `draft_report/Team02-06_project.qmd`, with every include
+   This writes `Team02-06_project.qmd` in the project folder (next to `data/`
+   and `project_templet.scss`), with every include
    replaced by that section's text.
 3. Open `Team02-06_project.qmd` and click Render.
 4. Open the HTML and check that every section shows up.
 5. Upload `Team02-06_project.qmd`, `Team02-06_project.html` and the two CSV
-   files in `draft_report/data/` to Canvas.
+   files in `data/` to Canvas (plus `project_templet.scss` if required).
 
 `Team02-06_project.qmd` and the rendered HTML are gitignored, so they are
 never committed. **Never edit `Team02-06_project.qmd` directly:** it is

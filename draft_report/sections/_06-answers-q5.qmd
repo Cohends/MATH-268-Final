@@ -3,7 +3,7 @@
      Use objects from earlier sections (gdp, education_clean); do not re-read the data.
      Prefix every chunk label with q5- so labels stay unique across files. -->
 
-### [Header: the finding for Question 5, as a sentence]
+### Countries that raised education spending did not grow faster in the decade that followed
 
 **Question 5:** When a country raises its spending, does its growth follow?
 
@@ -54,7 +54,9 @@ fviz_nbclust(q5_scaled, kmeans, method = "wss")
 
 ```{r fig-q5-silhouette}
 #| fig-cap: "Silhouette width peaks at five clusters"
-fviz_nbclust(q5_scaled, kmeans, method = "silhouette")
+fviz_nbclust(q5_scaled, kmeans, method = "silhouette") +
+  labs(title = "Five clusters give the best separation, but it is weak (0.36)",
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```
 
 ```{r q5-kmeans}
@@ -69,16 +71,23 @@ q5_profile <- q5 %>%
   summarise(n = n(),
             spend_change = mean(spend_change),
             growth_later = mean(growth_later))
-q5_profile
+
+knitr::kable(q5_profile, digits = 2,
+             col.names = c("Cluster", "Countries",
+                           "Spending change (pp per decade)",
+                           "Later growth (% per year)"))
 ```
 
 ```{r fig-q5-clusters}
-#| fig-cap: "Title"
+#| fig-cap: "The six big raisers grew no faster than countries with steady spending"
 fviz_cluster(q5_km, data = q5_scaled,
              geom = "point",
              ellipse.type = "convex",
              ggtheme = theme_minimal()) +
   labs(title = NULL,
        x = "Spending change, 2000-2010 (standardized)",
-       y = "GDP growth, 2010-2019 (standardized)")
+       y = "GDP growth, 2010-2019 (standardized)",
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```
+
+Raising education spending was not followed by faster growth. Across the `r nrow(q5)` countries with data in both periods, the correlation between the 2000-2010 change in spending and the 2010-2019 growth rate is `r round(q5_cor, 2)`, which is close to zero. The k-means clusters show the same pattern. The `r q5_profile$n[4]` big raisers (cluster 4) added about `r round(q5_profile$spend_change[4], 1)` percentage points of GDP per decade but grew only `r round(q5_profile$growth_later[4], 1)`% a year afterwards, which is about the same as the `r q5_profile$n[2]` countries with steady spending and average growth (cluster 2, `r round(q5_profile$growth_later[2], 1)`% a year). The `r q5_profile$n[5]` cutters (cluster 5) lowered spending by about `r abs(round(q5_profile$spend_change[5], 1))` points and still grew faster, at `r round(q5_profile$growth_later[5], 1)`% a year. The largest gap in growth was between two clusters whose spending barely changed: `r q5_profile$n[3]` fast growers at `r round(q5_profile$growth_later[3], 1)`% a year (cluster 3) and `r q5_profile$n[1]` shrinking economies at `r round(q5_profile$growth_later[1], 1)`% (cluster 1). This suggests that something other than changes in spending is driving growth. One reason is that spending is measured as a share of GDP: when an economy stalls, the same budget becomes a larger share, so a country in trouble can look like a "raiser." The benefits of education may also take more than ten years to show up in GDP. This matches Questions 1–3, which found no positive link between spending levels and growth; looking at changes in spending tells the same story. However, the clusters are loose. The silhouette width is only 0.36, the distance heat map we checked shows fuzzy blocks, and the raiser and cutter groups are small (`r q5_profile$n[4]` and `r q5_profile$n[5]` countries). So this is an association, not proof that spending has no effect.

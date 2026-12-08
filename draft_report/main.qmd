@@ -23,7 +23,7 @@ execute:
 <!--
 WORKING FILE. Edit only your own file in sections/. Section files have no YAML header.
 Chunk labels must be unique across all files: prefix them (setup-, dq-, q1-, q2-, q3-, q5-).
-To submit: run flatten.R, render Team02-06_project.qmd, and upload that .qmd and .html plus data/.
+To submit: run flatten.R, render Team02-06_project.qmd (written to the project folder), and upload that .qmd and .html plus data/.
 
   Section                       Draft report                 Owner
   Changes Since the Proposal    new                          -

@@ -7,7 +7,8 @@ data_quality.html
 .DS_Store
 
 # Draft report: generated at submission time by draft_report/flatten.R
-draft_report/Team02-06_project.qmd
+/Team02-06_project.qmd
+/Team02-06_project.html
 draft_report/*.html
 draft_report/*_files/
 

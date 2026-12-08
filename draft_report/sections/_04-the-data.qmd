@@ -33,4 +33,4 @@ These additional variables are created for the coverage checks and charts.
 | `n` | Numerical: count | Number of observations per code in `edu_years`, or number of rows per year in the coverage chart. |
 | `decade` | Categorical | Decade containing each observation year, used to group the boxplots. |
 
-We will join the education and GDP data using `code` and `year`. The current code does not yet join the datasets or calculate subsequent GDP growth.
+We join the education and GDP data using `code` and `year` into edu_gdp and calculate GDP growth over the following 1, 3 and 5 years (`growth_1yr`, `growth_3yr`, `growth_5yr`)
