@@ -19,7 +19,7 @@ R2_edu_gdp <- r_edu_gdp^2
 edu_gdp |>
   ggplot(aes(x = edu_spending_pct, y = growth_5yr)) +
   theme_minimal() +
-  geom_point(na.rm = TRUE) +
+  geom_point(na.rm = TRUE, alpha = 0.1) +
   geom_smooth(method = "lm", se = FALSE, na.rm = TRUE) +
   annotate(color = "steelblue",
            "text",
@@ -42,4 +42,4 @@ edu_gdp |>
 
 ### Education spending exhibits a weak negative correlation with 5-year GDP growth
 
-The r value of -0.101 suggests a very weak negative correlation between education spending and GDP growth over the next 5 years. The $R^2$ value of 0.01 means that a linear model of education spending against 5 year GDP growth only predicts about 1% of the deviation from the 5 year GDP growth mean. However, the p value being so low (on the magnitude of $10^-12$) means that we can be VERY confident that education spending has a weak negative correlation with 5 year GDP growth. Although we assumed that greater spending on education would increase a country's productivity and hence their GDP, the data suggest this is not the full story. One possibility for these results is that in 5 years a lot can happen, and maybe education spending characteristically increases 5 years before an economic downturn.
+The r value of -0.101 suggests a very weak negative correlation between education spending and GDP growth over the next 5 years. The $R^2$ value of 0.01 means that a linear model of education spending against 5 year GDP growth only predicts about 1% of the deviation from the 5 year GDP growth mean. The p value being so low (on the magnitude of $10^-12$) is likely a product of such a large sample size, as any correlation becomes significant with enough data points. The physical significance is that this very weak relationship is almost certainly not a fluke, but it does NOT mean the relationship is strong. Although we assumed that greater spending on education would increase a country's productivity and hence their GDP, the data suggest this is not the full story. One possibility for these results is that in 5 years a lot can happen, and maybe education spending characteristically increases 5 years before an economic downturn.
