@@ -19,6 +19,7 @@ R2_edu_gdp <- r_edu_gdp^2
 edu_gdp |>
   ggplot(aes(x = edu_spending_pct, y = growth_5yr)) +
   theme_minimal() +
+  theme(plot.title = element_text(size = 16)) +
   geom_point(na.rm = TRUE, alpha = 0.1) +
   geom_smooth(method = "lm", se = FALSE, na.rm = TRUE) +
   annotate(color = "steelblue",
