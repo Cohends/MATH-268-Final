@@ -1,0 +1,75 @@
+<!-- OWNER: Max Header: the finding, as a sentence. One or two charts, each with a title that makes a point.
+     Paragraph: claim, specifics (numbers from your output), why.
+     Use objects from earlier sections (gdp, education_clean); do not re-read the data.
+     Prefix every chunk label with q3- so labels stay unique across files. -->
+
+### U.S.' growth agrees with expected value from predictive spending model
+
+**Question 4:** Is the U.S.' growth greater or less than what is expected for its education spending?
+
+[]
+
+```{r q4-data}
+#| include: true
+# Code for the one or two charts and the numbers (Relationships)
+# Prepare data
+
+# Removing NAs, filtering outliers, and averaging by country
+avg_edu_gdp <- edu_gdp |>
+  filter(!is.na(growth_5yr)) |>
+  filter(!is.na(growth_5yr)) |>
+  filter(!country == "Equatorial Guinea") |>
+  filter(!country == "South Sudan") |>
+  group_by(country) |>
+  summarize(avg_edu_spending_pct = mean(edu_spending_pct),
+            avg_growth_5yr = mean(growth_5yr))
+
+# Defining linear model to fit data and generating equation coefficients
+fit_edu_gdp <- lm(avg_growth_5yr ~ avg_edu_spending_pct, data = avg_edu_gdp, na.rm = TRUE)
+coef_avg_edu_gdp <- coef(fit_edu_gdp)
+
+# Calculating the r value for the data using the linear model
+r_edu_gdp <- avg_edu_gdp |> 
+  summarize(r = cor(avg_edu_spending_pct, avg_growth_5yr))
+
+# Creating US avg data point to include in scatterplot
+US_avg <- avg_edu_gdp |>
+  filter(country == "United States")
+
+# Calculating US predicted growth using model and defining actual US growth
+US_predict <- US_avg$avg_edu_spending_pct * coef_avg_edu_gdp[2] + coef_avg_edu_gdp[1]
+US_actual <- US_avg$avg_growth_5yr
+
+# Generating scatter plot that plots average values for each country and highlights US in red
+# r value also included
+var <- avg_edu_gdp |>
+  ggplot(aes(x = avg_edu_spending_pct, y = avg_growth_5yr)) +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 16)) +
+  geom_point(na.rm = TRUE, alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE, na.rm = TRUE) +
+  annotate(color = "blue",
+           "text",
+           size = 5,
+           fontface = "bold",
+           x = 2,
+           y = 50,
+           label = paste0(
+             "r = ", round(r_edu_gdp, 3), "\n")
+           ) +
+  geom_point(data = US_avg, aes(x = avg_edu_spending_pct, y = avg_growth_5yr),
+             color = "red", size = 2) +
+  geom_text(data = US_avg, aes(x = avg_edu_spending_pct, y = avg_growth_5yr),
+            label = "United States",
+            color = "red",
+            fontface = "bold",
+            size = 5,
+            hjust = -0.1, vjust = -2) +
+  labs(x = "Education Spending (%)",
+       y = "5-Year GDP Growth (%)",
+       title = "US 5-Year GDP growth is accurately predicted despite weak trend",
+       subtitle = "Countries that spend less than 7% on education have high spread, but US still aligns with model",
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
+
+```
+
