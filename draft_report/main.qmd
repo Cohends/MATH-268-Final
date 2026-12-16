@@ -64,6 +64,8 @@ SUBMIT BY DECEMBER 7, 11:59 PM.
 
 {{< include sections/_06-answers-q3.qmd >}}
 
+{{< include sections/_06-answers-q4.qmd >}}
+
 {{< include sections/_06-answers-q5.qmd >}}
 
 {{< include sections/_07-conclusion.qmd >}}
