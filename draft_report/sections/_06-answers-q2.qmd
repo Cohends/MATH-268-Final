@@ -56,7 +56,10 @@ ggplot(q2_slopes, aes(x = horizon_lab, y = estimate)) +
        x = "Years of growth after the spending year",
        y = "Change in growth (pp)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank") +
-  theme_minimal()
+  theme_minimal() +
+  theme(plot.title = element_text(size = 16),
+        axis.title = element_text(size = 14),
+        axis.text = element_text(size = 12))
 ```
 
 ### The return on education spending does not clearly change with the time horizon
