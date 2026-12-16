@@ -54,7 +54,8 @@ fviz_nbclust(q5_scaled, kmeans, method = "wss")
 
 ```{r fig-q5-silhouette}
 #| fig-cap: "Silhouette width peaks at four clusters, with five close behind"
-fviz_nbclust(q5_scaled, kmeans, method = "silhouette") +
+set.seed(1234)
+fviz_nbclust(q5_scaled, kmeans, method = "silhouette", nstart = 25) +
   labs(title = "Four clusters score highest (0.37), but five is close (0.36)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```

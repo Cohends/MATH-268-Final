@@ -12,4 +12,4 @@
 - **Question 1 analysis:** Explained that the very small p-value is likely a product of the large sample size, so the relationship is statistically significant but still very weak.
 - **Question 3 wording:** Changed the heading and paragraph to say that spending and growth are "linked" or "related," because our data cannot show that one causes the other.
 - **Question 3 chart:** Labeled the groups "Small Economies" and "Large Economies" in the legend, so the chart is easier to read.
-- **Question 5 clusters:** Corrected the silhouette chart's title and caption, because the score peaks at four clusters, and explained why we use five.
+- **Question 5 clusters:** Set a seed and used 25 random starts for the silhouette chart, because its result changed between renders. It now consistently peaks at four clusters, and we explain why we use five.
