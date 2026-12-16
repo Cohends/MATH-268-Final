@@ -7,7 +7,7 @@
 
 **Question 5:** When a country raises its spending, does its growth follow?
 
-To check whether growth follows a rise in spending, we used two periods. For each country, we measured the change in education spending from 2000 to 2010 (which is the slope of its yearly values, in percentage points of GDP per decade, for countries with at least 5 years of data). Then, we measured its average yearly real GDP growth over the following period, 2010 to 2019, stopping before the 2020 COVID drop. We ran k-means on these two variables after scaling them.
+To check whether growth follows a rise in spending, we used two periods. For each country, we measured the change in education spending from 2000 to 2010 (which is the slope of its yearly values, in percentage points of GDP per decade, for countries with at least 5 years of data). Then, we measured its average yearly real GDP growth over the following period, 2010 to 2019, stopping before the 2020 COVID drop. We ran k-means on these two variables after scaling them. Four clusters had a slightly higher silhouette width (0.37) than five (0.36), but we used five because it separates the fast-growing countries from the shrinking economies.
 
 ```{r q5-data}
 # Spending change (2000-2010): slope of spending on year, per decade
@@ -53,9 +53,9 @@ fviz_nbclust(q5_scaled, kmeans, method = "wss")
 ```
 
 ```{r fig-q5-silhouette}
-#| fig-cap: "Silhouette width peaks at five clusters"
+#| fig-cap: "Silhouette width peaks at four clusters, with five close behind"
 fviz_nbclust(q5_scaled, kmeans, method = "silhouette") +
-  labs(title = "Five clusters give the best separation, but it is weak (0.36)",
+  labs(title = "Four clusters score highest (0.37), but five is close (0.36)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```
 
@@ -84,10 +84,10 @@ fviz_cluster(q5_km, data = q5_scaled,
              geom = "point",
              ellipse.type = "convex",
              ggtheme = theme_minimal()) +
-  labs(title = NULL,
+  labs(title = "Countries that raised spending the most did not grow faster",
        x = "Spending change, 2000-2010 (standardized)",
        y = "GDP growth, 2010-2019 (standardized)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```
 
-Raising education spending was not followed by faster growth. Across the `r nrow(q5)` countries with data in both periods, the correlation between the 2000-2010 change in spending and the 2010-2019 growth rate is `r round(q5_cor, 2)`, which is close to zero. The k-means clusters show the same pattern. The `r q5_profile$n[4]` big raisers (cluster 4) added about `r round(q5_profile$spend_change[4], 1)` percentage points of GDP per decade but grew only `r round(q5_profile$growth_later[4], 1)`% a year afterwards, which is about the same as the `r q5_profile$n[2]` countries with steady spending and average growth (cluster 2, `r round(q5_profile$growth_later[2], 1)`% a year). The `r q5_profile$n[5]` cutters (cluster 5) lowered spending by about `r abs(round(q5_profile$spend_change[5], 1))` points and still grew faster, at `r round(q5_profile$growth_later[5], 1)`% a year. The largest gap in growth was between two clusters whose spending barely changed: `r q5_profile$n[3]` fast growers at `r round(q5_profile$growth_later[3], 1)`% a year (cluster 3) and `r q5_profile$n[1]` shrinking economies at `r round(q5_profile$growth_later[1], 1)`% (cluster 1). This suggests that something other than changes in spending is driving growth. One reason is that spending is measured as a share of GDP: when an economy stalls, the same budget becomes a larger share, so a country in trouble can look like a "raiser." The benefits of education may also take more than ten years to show up in GDP. This matches Questions 1–3, which found no positive link between spending levels and growth; looking at changes in spending tells the same story. However, the clusters are loose. The silhouette width is only 0.36, the distance heat map we checked shows fuzzy blocks, and the raiser and cutter groups are small (`r q5_profile$n[4]` and `r q5_profile$n[5]` countries). So this is an association, not proof that spending has no effect.
+Raising education spending was not followed by faster growth. Across the `r nrow(q5)` countries with data in both periods, the correlation between the 2000-2010 change in spending and the 2010-2019 growth rate is `r round(q5_cor, 2)`, which is close to zero. The k-means clusters show the same pattern. The `r q5_profile$n[4]` big raisers (cluster 4) added about `r round(q5_profile$spend_change[4], 1)` percentage points of GDP per decade but grew only `r round(q5_profile$growth_later[4], 1)`% a year afterwards, which is about the same as the `r q5_profile$n[2]` countries with steady spending and average growth (cluster 2, `r round(q5_profile$growth_later[2], 1)`% a year). The `r q5_profile$n[5]` cutters (cluster 5) lowered spending by about `r abs(round(q5_profile$spend_change[5], 1))` points and still grew faster, at `r round(q5_profile$growth_later[5], 1)`% a year. The largest gap in growth was between two clusters whose spending average spending changed by less than one point: `r q5_profile$n[3]` fast growers at `r round(q5_profile$growth_later[3], 1)`% a year (cluster 3) and `r q5_profile$n[1]` shrinking economies at `r round(q5_profile$growth_later[1], 1)`% (cluster 1). This suggests that something other than changes in spending is driving growth. One reason is that spending is measured as a share of GDP: when an economy stalls, the same budget becomes a larger share, so a country in trouble can look like a "raiser." The benefits of education may also take more than ten years to show up in GDP. This matches Questions 1–3, which found no positive link between spending levels and growth; looking at changes in spending tells the same story. However, the clusters are loose. The silhouette width is only 0.36, the distance heat map we checked shows fuzzy blocks, and the raiser and cutter groups are small (`r q5_profile$n[4]` and `r q5_profile$n[5]` countries). So this is an association, not proof that spending has no effect.

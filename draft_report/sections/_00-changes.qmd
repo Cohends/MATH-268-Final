@@ -5,3 +5,11 @@
 - Original question 4 was a better stress test, so we made it more specific and moved it to question 2.
 - Original question 2 is now question 3, so the questions build a clearer narrative.
 - Question 5 is new and uses k-means clustering.
+
+## Changes Since the Draft {.unnumbered}
+
+- **Question 1 chart:** Made the points more transparent, because thousands of overlapping points hid where most of the data falls.
+- **Question 1 analysis:** Explained that the very small p-value is likely a product of the large sample size, so the relationship is statistically significant but still very weak.
+- **Question 3 wording:** Changed the heading and paragraph to say that spending and growth are "linked" or "related," because our data cannot show that one causes the other.
+- **Question 3 chart:** Labeled the groups "Small Economies" and "Large Economies" in the legend, so the chart is easier to read.
+- **Question 5 clusters:** Corrected the silhouette chart's title and caption, because the score peaks at four clusters, and explained why we use five.
