@@ -7,7 +7,7 @@
 
 **Question 4:** Is the U.S.' growth greater or less than what is expected for its education spending?
 
-[]
+The U.S.' growth is approximately equal to what is predicted by the model based on education spending. The linear model predicts the U.S.' 5-year GDP growth to be 17.5%, and the actual U.S. 5-year GDP growth was 15.6%, meaning the actual value was only 11.5 percent away from the predicted value. This could be a product of chance alone, but it also could mean that the U.S.' economic growth is more dependent on education spending than other countries. This could be due to a more stable budget, willingness to take on massive debt, a more established education system, etc. The complicating factor here is not knowing if the U.S.' agreement with this trend is due to chance alone. These data represent the average 5 year growth for all countries, and the U.S.' average was constructed from 8 data points. Question 1 helped establish that the linear model's slope was statistically significant, but it is not clear if the average seen here is also statistically significant, or if average landing near the line was due to chance. Statistical analysis would be needed to confirm this, and if it was confirmed then it would be worth graphing some clustering models to examine if there is a certain cluster of countries whose growth is better predicted by the linear model than others.
 
 ```{r q4-data}
 #| include: true
@@ -42,7 +42,7 @@ US_actual <- US_avg$avg_growth_5yr
 
 # Generating scatter plot that plots average values for each country and highlights US in red
 # r value also included
-var <- avg_edu_gdp |>
+avg_edu_gdp |>
   ggplot(aes(x = avg_edu_spending_pct, y = avg_growth_5yr)) +
   theme_minimal() +
   theme(plot.title = element_text(size = 16)) +
