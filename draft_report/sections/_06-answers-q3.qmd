@@ -66,6 +66,7 @@ p <- ggplot(q3_size_growth, aes(x = edu_spending_pct, y = growth_5yr_avg)) +
   labs(subtitle = "Real GDP growth over next 5 years. \nDashed line = all countries combined",
        x = "Government education spending (% of GDP)",
        y = "Average yearly GDP growth (%)",
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank",
        color = NULL) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")

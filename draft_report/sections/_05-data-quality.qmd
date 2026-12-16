@@ -43,7 +43,8 @@ education %>%
   count(year) %>%
   ggplot(aes(x = year, y = n)) +
   geom_col(fill = "steelblue") +
-  labs(x = "Year", y = "Countries reporting") +
+  labs(x = "Year", y = "Countries reporting", 
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank") +
   theme_minimal()
 ```
 
