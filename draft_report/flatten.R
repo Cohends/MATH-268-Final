@@ -16,3 +16,4 @@ out <- unlist(lapply(main, function(line) {
 
 writeLines(out, here("Team02-06_project.qmd"))
 message("Wrote Team02-06_project.qmd in the project folder. Now render it and check the HTML.")
+

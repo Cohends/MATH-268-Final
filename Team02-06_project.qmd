@@ -21,7 +21,6 @@ execute:
 ---
 
 ```{r setup-packages}
-# Load every package you use here
 library(tidyverse)
 library(here)
 library(factoextra)
@@ -45,6 +44,14 @@ gdp_raw <- read_csv(here("data", "real_gdp.csv"),
 - Original question 2 is now question 3, so the questions build a clearer narrative.
 - Question 5 is new and uses k-means clustering.
 
+## Changes Since the Draft {.unnumbered}
+
+- **Question 1 chart:** Made the points more transparent, because thousands of overlapping points hid where most of the data falls.
+- **Question 1 analysis:** Explained that the very small p-value is likely a product of the large sample size, so the relationship is statistically significant but still very weak.
+- **Question 3 wording:** Changed the heading and paragraph to say that spending and growth are "linked" or "related," because our data cannot show that one causes the other.
+- **Question 3 chart:** Labeled the groups "Small Economies" and "Large Economies" in the legend, so the chart is easier to read.
+- **Question 5 clusters:** Set a seed and used 25 random starts for the silhouette chart, because its result changed between renders. It now consistently peaks at four clusters, and we explain why we use five.
+
 ## Introduction
 
 ### Why it matters
@@ -66,13 +73,13 @@ For this project, we define “return on GDP” as subsequent real GDP growth. W
 
 ## Follow-up Questions
 
-| # | Follow-up question | Job | Evidence & variables (course topic) |
-|:--|:--|:--|:--|
-| 1 | Do higher-spending countries see a greater GDP return across a 5-year period? | Establishes | scatter plot of 5-year GDP growth (%) against education spending (%) for all year-country combinations. Linear regression line with r, R^2, and p value are included on the chart to show strength of fit and statistical significance. (Relationships) |
+| \# | Follow-up question | Job | Evidence & variables (course topic) |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| 1 | Do higher-spending countries see a greater GDP return across a 5-year period? | Establishes | scatter plot of 5-year GDP growth (%) against education spending (%) for all year-country combinations. Linear regression line with r, R\^2, and p value are included on the chart to show strength of fit and statistical significance. (Relationships) |
 | 2 | Does the GDP return change with the time horizon? | Stress-tests | Slope chart: regression slope of average yearly GDP growth on `edu_spending_pct`, over 1, 3, and 5 years (Time) |
 | 3 | Does the relationship between education spending and GDP growth differ in small and large economies? | Stress-tests | Scatter plot: average yearly 5-year GDP growth vs. `edu_spending_pct`, by `real_gdp` size group (Relationships) |
-| 4 | Is the U.S.' growth greater or less than what is expected for its education spending? | Applies | [planned: chart] (Relationships) |
-| 5 | When a country raises its spending, does its growth follow? | Extends | Silohuette plot, cluster plot and profile table. k-means (k = 5) on change in `edu_spending_pct` 2000-2010 and average yearly real GDP growth 2010 - 2019 (Clusters) |
+| 4 | Is the U.S.' growth greater or less than what is expected for its education spending? | Applies | Scatter plot: average 5-year GDP growth vs. average `edu_spending_pct` by country, with a regression line and the U.S. highlighted (Relationships) |
+| 5 | When a country raises its spending, does its growth follow? | Extends | Silhouette plot, cluster plot and profile table. k-means (k = 5) on change in `edu_spending_pct` 2000-2010 and average yearly real GDP growth 2010 - 2019 (Clusters) |
 
 ## The Data
 
@@ -107,7 +114,15 @@ These additional variables are created for the coverage checks and charts.
 | `n` | Numerical: count | Number of observations per code in `edu_years`, or number of rows per year in the coverage chart. |
 | `decade` | Categorical | Decade containing each observation year, used to group the boxplots. |
 
+### Joined data and growth variables
+
 We join the education and GDP data using `code` and `year` into edu_gdp and calculate GDP growth over the following 1, 3 and 5 years (`growth_1yr`, `growth_3yr`, `growth_5yr`)
+
+| Variable | Type | Meaning |
+|:--|:--|:--|
+| `growth_1yr` | Numerical | Total real GDP growth (%) over the following year. |
+| `growth_3yr` | Numerical | Total real GDP growth (%) over the following 3 years. |
+| `growth_5yr` | Numerical | Total real GDP growth (%) over the following 5 years. |
 
 ## Data Quality
 
@@ -151,7 +166,8 @@ education %>%
   count(year) %>%
   ggplot(aes(x = year, y = n)) +
   geom_col(fill = "steelblue") +
-  labs(x = "Year", y = "Countries reporting") +
+  labs(x = "Year", y = "Countries reporting", 
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank") +
   theme_minimal()
 ```
 
@@ -216,7 +232,6 @@ The GDP data come from the World Bank and the education data from Our World in D
 
 
 ## Answers
-
 **Question 1:** Do higher-spending countries see a greater GDP return across a 5-year period?
 
 ```{r q1-chart}
@@ -233,7 +248,8 @@ R2_edu_gdp <- r_edu_gdp^2
 edu_gdp |>
   ggplot(aes(x = edu_spending_pct, y = growth_5yr)) +
   theme_minimal() +
-  geom_point(na.rm = TRUE) +
+  theme(plot.title = element_text(size = 16)) +
+  geom_point(na.rm = TRUE, alpha = 0.1) +
   geom_smooth(method = "lm", se = FALSE, na.rm = TRUE) +
   annotate(color = "steelblue",
            "text",
@@ -256,7 +272,7 @@ edu_gdp |>
 
 ### Education spending exhibits a weak negative correlation with 5-year GDP growth
 
-The r value of -0.101 suggests a very weak negative correlation between education spending and GDP growth over the next 5 years. The $R^2$ value of 0.01 means that a linear model of education spending against 5 year GDP growth only predicts about 1% of the deviation from the 5 year GDP growth mean. However, the p value being so low (on the magnitude of $10^-12$) means that we can be VERY confident that education spending has a weak negative correlation with 5 year GDP growth. Although we assumed that greater spending on education would increase a country's productivity and hence their GDP, the data suggest this is not the full story. One possibility for these results is that in 5 years a lot can happen, and maybe education spending characteristically increases 5 years before an economic downturn.
+The r value of -0.101 suggests a very weak negative correlation between education spending and GDP growth over the next 5 years. The $R^2$ value of 0.01 means that a linear model of education spending against 5 year GDP growth only predicts about 1% of the deviation from the 5 year GDP growth mean. The p value being so low (on the magnitude of $10^-12$) is likely a product of such a large sample size, as any correlation becomes significant with enough data points. The physical significance is that this very weak relationship is almost certainly not a fluke, but it does NOT mean the relationship is strong. Although we assumed that greater spending on education would increase a country's productivity and hence their GDP, the data suggest this is not the full story. One possibility for these results is that in 5 years a lot can happen, and maybe education spending characteristically increases 5 years before an economic downturn.
 
 **Question 2:** Does the GDP return change with the time horizon?
 
@@ -311,20 +327,24 @@ ggplot(q2_slopes, aes(x = horizon_lab, y = estimate)) +
        x = "Years of growth after the spending year",
        y = "Change in growth (pp)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank") +
-  theme_minimal()
+  theme_minimal() +
+  theme(plot.title = element_text(size = 16),
+        axis.title = element_text(size = 14),
+        axis.text = element_text(size = 12))
 ```
 
 ### The return on education spending does not clearly change with the time horizon
 
 Education spending has a small negative link with GDP growth at every horizon we tested. Each extra point of GDP spent on education goes with `r round(s1$estimate, 3)` points of yearly growth at 1 year, `r round(s3$estimate, 3)` at 3 years, and `r round(s5$estimate, 3)` at 5 years (r = `r round(s1$r, 3)`, `r round(s3$r, 3)`, and `r round(s5$r, 3)`). The slope gets a little stronger over time, but the confidence intervals overlap a lot (the 5-year interval is `r round(s5$conf.low, 3)` to `r round(s5$conf.high, 3)`), so we can't say the 5-year result is really different from the 1-year result. The link is also very weak, since r² is only about 1% even at 5 years. This is probably because growth in a single year is noisy, and poorer countries often spend more on education while also growing faster by catching up. These results show an association, not that spending causes growth.
 
-### A higher spending does not result in faster yearly GDP growth
+### A higher spending is not linked to faster yearly GDP growth
 
 **Question 3:** Does the relationship between education spending and GDP growth differ in small and large economies?
 
-Economy size changes the relationship slightly, but neither group shows that higher education spending goes with more rapid growth. In order to determine this relationship, we first started by labeling the size of each economy by comparing each country's real GDP in 2015 to the median of $26.84 billion which gave us a result of 81 small and 82 large economies. Small economies had a very weak correlation of r = -0.03 which shows almost no relationship between education spending and average yearly growth for the next 5 years. Large economies were r = -0.15 which shows a weak and negative correlation. The larger economies had a slightly larger spending median of 4.25% of GDP (vs. small's 3.94%) but a smaller median growth of 3.18% per year (compared to small's 3.41%). This could be because countries with a larger economy may spend a lot on education spending, but as a result of likely being more developed, do not see much change in their growth. Spending and growth likely do have a relationship but, for this data, they are not caused by the other.
+Economy size changes the relationship slightly, but neither group shows that higher education spending goes with more rapid growth. In order to determine this relationship, we first started by labeling the size of each economy by comparing each country's real GDP in 2015 to the median of $26.84 billion which gave us a result of 81 small and 82 large economies. Small economies had a very weak correlation of r = -0.03 which shows almost no relationship between education spending and average yearly growth for the next 5 years. Large economies were r = -0.15 which shows a weak and negative correlation. The larger economies had a slightly larger spending median of 4.25% of GDP (vs. small's 3.94%) but a smaller median growth of 3.18% per year (compared to small's 3.41%). This could be because countries with a larger economy may spend a lot on education spending, but as a result of likely being more developed, do not see much change in their growth. Spending and growth might have a relationship but, for this data, we can only show if they are related rather than one causing the other.
 
 ```{r q3-data}
+#| include: false
 # Code for the one or two charts and the numbers (Relationships)
 # Prepare data
 
@@ -374,25 +394,98 @@ p <- ggplot(q3_size_growth, aes(x = edu_spending_pct, y = growth_5yr_avg)) +
   geom_smooth(method = "lm", se = FALSE,
               color = "black", linetype = "dashed") +
   scale_color_manual(values = c("FALSE" = "steelblue",
-                                "TRUE" = "#E6550D")) +
+                                "TRUE" = "#E6550D"),
+                     labels = c("FALSE" = "Small Economies",
+                                "TRUE" = "Large Economies")) +
   labs(subtitle = "Real GDP growth over next 5 years. \nDashed line = all countries combined",
        x = "Government education spending (% of GDP)",
        y = "Average yearly GDP growth (%)",
-       color = "Large economy") +
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank",
+       color = NULL) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
 
 # add a line for each group
 p + 
   geom_smooth(aes(color = large), method = "lm", se = FALSE) +
-  labs(title = "A higher spending does not correlate to faster growth")
+  labs(title = "Higher spending does not correlate with faster growth")
+```
+
+### U.S.' growth agrees with expected value from predictive spending model
+
+**Question 4:** Is the U.S.' growth greater or less than what is expected for its education spending?
+
+The U.S.' growth is approximately equal to what is predicted by the model based on education spending. The linear model predicts the U.S.' 5-year GDP growth to be 17.5%, and the actual U.S. 5-year GDP growth was 15.6%, meaning the actual value was only 11.5 percent away from the predicted value. This could be a product of chance alone, but it also could mean that the U.S.' economic growth is more dependent on education spending than other countries. This could be due to a more stable budget, willingness to take on massive debt, a more established education system, etc. The complicating factor here is not knowing if the U.S.' agreement with this trend is due to chance alone. These data represent the average 5 year growth for all countries, and the U.S.' average was constructed from 8 data points. Question 1 helped establish that the linear model's slope was statistically significant, but it is not clear if the average seen here is also statistically significant, or if average landing near the line was due to chance. Statistical analysis would be needed to confirm this, and if it was confirmed then it would be worth graphing some clustering models to examine if there is a certain cluster of countries whose growth is better predicted by the linear model than others.
+
+```{r q4-data}
+#| include: true
+# Code for the one or two charts and the numbers (Relationships)
+# Prepare data
+
+# Removing NAs, filtering outliers, and averaging by country
+avg_edu_gdp <- edu_gdp |>
+  filter(!is.na(growth_5yr)) |>
+  filter(!is.na(growth_5yr)) |>
+  filter(!country == "Equatorial Guinea") |>
+  filter(!country == "South Sudan") |>
+  group_by(country) |>
+  summarize(avg_edu_spending_pct = mean(edu_spending_pct),
+            avg_growth_5yr = mean(growth_5yr))
+
+# Defining linear model to fit data and generating equation coefficients
+fit_edu_gdp <- lm(avg_growth_5yr ~ avg_edu_spending_pct, data = avg_edu_gdp, na.rm = TRUE)
+coef_avg_edu_gdp <- coef(fit_edu_gdp)
+
+# Calculating the r value for the data using the linear model
+r_edu_gdp <- avg_edu_gdp |> 
+  summarize(r = cor(avg_edu_spending_pct, avg_growth_5yr))
+
+# Creating US avg data point to include in scatterplot
+US_avg <- avg_edu_gdp |>
+  filter(country == "United States")
+
+# Calculating US predicted growth using model and defining actual US growth
+US_predict <- US_avg$avg_edu_spending_pct * coef_avg_edu_gdp[2] + coef_avg_edu_gdp[1]
+US_actual <- US_avg$avg_growth_5yr
+
+# Generating scatter plot that plots average values for each country and highlights US in red
+# r value also included
+avg_edu_gdp |>
+  ggplot(aes(x = avg_edu_spending_pct, y = avg_growth_5yr)) +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 16)) +
+  geom_point(na.rm = TRUE, alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE, na.rm = TRUE) +
+  annotate(color = "blue",
+           "text",
+           size = 5,
+           fontface = "bold",
+           x = 2,
+           y = 50,
+           label = paste0(
+             "r = ", round(r_edu_gdp, 3), "\n")
+           ) +
+  geom_point(data = US_avg, aes(x = avg_edu_spending_pct, y = avg_growth_5yr),
+             color = "red", size = 2) +
+  geom_text(data = US_avg, aes(x = avg_edu_spending_pct, y = avg_growth_5yr),
+            label = "United States",
+            color = "red",
+            fontface = "bold",
+            size = 5,
+            hjust = -0.1, vjust = -2) +
+  labs(x = "Education Spending (%)",
+       y = "5-Year GDP Growth (%)",
+       title = "US 5-Year GDP growth is accurately predicted despite weak trend",
+       subtitle = "Countries that spend less than 7% on education have high spread, but US still aligns with model",
+       caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
+
 ```
 
 ### Countries that raised education spending did not grow faster in the decade that followed
 
 **Question 5:** When a country raises its spending, does its growth follow?
 
-To check whether growth follows a rise in spending, we used two periods. For each country, we measured the change in education spending from 2000 to 2010 (which is the slope of its yearly values, in percentage points of GDP per decade, for countries with at least 5 years of data). Then, we measured its average yearly real GDP growth over the following period, 2010 to 2019, stopping before the 2020 COVID drop. We ran k-means on these two variables after scaling them.
+To check whether growth follows a rise in spending, we used two periods. For each country, we measured the change in education spending from 2000 to 2010 (which is the slope of its yearly values, in percentage points of GDP per decade, for countries with at least 5 years of data). Then, we measured its average yearly real GDP growth over the following period, 2010 to 2019, stopping before the 2020 COVID drop. We ran k-means on these two variables after scaling them. Four clusters had a slightly higher silhouette width (0.37) than five (0.36), but we used five because it separates the fast-growing countries from the shrinking economies.
 
 ```{r q5-data}
 # Spending change (2000-2010): slope of spending on year, per decade
@@ -438,9 +531,10 @@ fviz_nbclust(q5_scaled, kmeans, method = "wss")
 ```
 
 ```{r fig-q5-silhouette}
-#| fig-cap: "Silhouette width peaks at five clusters"
-fviz_nbclust(q5_scaled, kmeans, method = "silhouette") +
-  labs(title = "Five clusters give the best separation, but it is weak (0.36)",
+#| fig-cap: "Silhouette width peaks at four clusters, with five close behind"
+set.seed(1234)
+fviz_nbclust(q5_scaled, kmeans, method = "silhouette", nstart = 25) +
+  labs(title = "Four clusters score highest (0.37), but five is close (0.36)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```
 
@@ -469,25 +563,23 @@ fviz_cluster(q5_km, data = q5_scaled,
              geom = "point",
              ellipse.type = "convex",
              ggtheme = theme_minimal()) +
-  labs(title = NULL,
+  labs(title = "Countries that raised spending the most did not grow faster",
        x = "Spending change, 2000-2010 (standardized)",
        y = "GDP growth, 2010-2019 (standardized)",
        caption = "Team 02-06; Data sourced from OurWorldInData and the World Bank")
 ```
 
-Raising education spending was not followed by faster growth. Across the `r nrow(q5)` countries with data in both periods, the correlation between the 2000-2010 change in spending and the 2010-2019 growth rate is `r round(q5_cor, 2)`, which is close to zero. The k-means clusters show the same pattern. The `r q5_profile$n[4]` big raisers (cluster 4) added about `r round(q5_profile$spend_change[4], 1)` percentage points of GDP per decade but grew only `r round(q5_profile$growth_later[4], 1)`% a year afterwards, which is about the same as the `r q5_profile$n[2]` countries with steady spending and average growth (cluster 2, `r round(q5_profile$growth_later[2], 1)`% a year). The `r q5_profile$n[5]` cutters (cluster 5) lowered spending by about `r abs(round(q5_profile$spend_change[5], 1))` points and still grew faster, at `r round(q5_profile$growth_later[5], 1)`% a year. The largest gap in growth was between two clusters whose spending barely changed: `r q5_profile$n[3]` fast growers at `r round(q5_profile$growth_later[3], 1)`% a year (cluster 3) and `r q5_profile$n[1]` shrinking economies at `r round(q5_profile$growth_later[1], 1)`% (cluster 1). This suggests that something other than changes in spending is driving growth. One reason is that spending is measured as a share of GDP: when an economy stalls, the same budget becomes a larger share, so a country in trouble can look like a "raiser." The benefits of education may also take more than ten years to show up in GDP. This matches Questions 1–3, which found no positive link between spending levels and growth; looking at changes in spending tells the same story. However, the clusters are loose. The silhouette width is only 0.36, the distance heat map we checked shows fuzzy blocks, and the raiser and cutter groups are small (`r q5_profile$n[4]` and `r q5_profile$n[5]` countries). So this is an association, not proof that spending has no effect.
+Raising education spending was not followed by faster growth. Across the `r nrow(q5)` countries with data in both periods, the correlation between the 2000-2010 change in spending and the 2010-2019 growth rate is `r round(q5_cor, 2)`, which is close to zero. The k-means clusters show the same pattern. The `r q5_profile$n[4]` big raisers (cluster 4) added about `r round(q5_profile$spend_change[4], 1)` percentage points of GDP per decade but grew only `r round(q5_profile$growth_later[4], 1)`% a year afterwards, which is about the same as the `r q5_profile$n[2]` countries with steady spending and average growth (cluster 2, `r round(q5_profile$growth_later[2], 1)`% a year). The `r q5_profile$n[5]` cutters (cluster 5) lowered spending by about `r abs(round(q5_profile$spend_change[5], 1))` points and still grew faster, at `r round(q5_profile$growth_later[5], 1)`% a year. The largest gap in growth was between two clusters whose spending average spending changed by less than one point: `r q5_profile$n[3]` fast growers at `r round(q5_profile$growth_later[3], 1)`% a year (cluster 3) and `r q5_profile$n[1]` shrinking economies at `r round(q5_profile$growth_later[1], 1)`% (cluster 1). This suggests that something other than changes in spending is driving growth. One reason is that spending is measured as a share of GDP: when an economy stalls, the same budget becomes a larger share, so a country in trouble can look like a "raiser." The benefits of education may also take more than ten years to show up in GDP. This matches Questions 1–3, which found no positive link between spending levels and growth; looking at changes in spending tells the same story. However, the clusters are loose. The silhouette width is only 0.36, the distance heat map we checked shows fuzzy blocks, and the raiser and cutter groups are small (`r q5_profile$n[4]` and `r q5_profile$n[5]` countries). So this is an association, not proof that spending has no effect.
 
 ## Conclusion
 
-### Plan for the remaining question
+### Higher education spending is weakly linked to slower growth
 
-**Question 4:** Is the U.S.' growth greater or less than what is expected for its education spending?
+We sought out to find a relationship between education spending and economic growth. We first established a weak negative relationship (r = -0.101) with a scatter plot of country-year combinations and their spending plotted against GDP growth. We stress tested this by examining different time horizons, and found the same weak negative relationship. To see if economy size played a role, we graphed two different relationships on a scatter plot and found that larger economies had a stronger relationship, but it was still weak (r = -0.15). We applied the relationship defined thus far by applying it to the United States. Interestingly, we found that the linear model actually predicted the U.S.' economic growth very well (17.5% growth predicted vs 15.6% actual growth). This showed us that the model might have better predictive ability for countries similar to the U.S, so we did k means clustering to figure out if there are clusters of economies that are better predicted by the linear model. That graph again showed that countries such as the big spenders don't see better economic growth than the big cutters for example. In conclusion, we found that higher education spending is weakly linked to slower growth.
 
-- **Planned evidence:** 
+**Complication:** We can only show spending and growth are related, not that one causes the other.
 
-GDP growth for a length of time decided in question 2 (highest R^2) will be graphed against education spending. Years will be averaged to give one data point for each country, and the point for the US will be highlighted in blue. A linear regression line will also be included on the graph, and analysis will focus on how far away from that line the US is compared to other countries. 
-
-- **Who:** Max
+**What would strengthen this:** In the future, we would investigate time frames 10+ years and beyond instead of the maximum of 5 that we looked at in this project. We would do this because countries that invest in education might not see returns until the people they invest in actually end up in the work force 10-20 years down the road.
 
 ## Member Contributions {.unnumbered}
 
