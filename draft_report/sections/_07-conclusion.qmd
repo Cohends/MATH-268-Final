@@ -3,3 +3,10 @@
 
 ## Conclusion
 
+### Higher education spending is weakly linked to slower growth
+
+We sought out to find a relationship between education spending and economic growth. We first established a weak negative relationship (r = -0.101) with a scatter plot of country-year combinations and their spending plotted against GDP growth. We stress tested this by examining different time horizons, and found the same weak negative relationship. To see if economy size played a role, we graphed two different relationships on a scatter plot and found that larger economies had a stronger relationship, but it was still weak (r = -0.15). We applied the relationship defined thus far by applying it to the United States. Interestingly, we found that the linear model actually predicted the U.S.' economic growth very well (17.5% growth predicted vs 15.6% actual growth). This showed us that the model might have better predictive ability for countries similar to the U.S, so we did some K means
+
+**Complication:** [One honest exception or limitation]
+
+**What would strengthen this:** [A missing data source, a better measure, or a next step]
